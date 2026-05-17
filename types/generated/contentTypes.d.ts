@@ -440,6 +440,55 @@ export interface AdminUser extends Struct.CollectionTypeSchema {
   };
 }
 
+export interface ApiStudyGoalStudyGoal extends Struct.CollectionTypeSchema {
+  collectionName: 'study_goals';
+  info: {
+    displayName: 'study-goal';
+    pluralName: 'study-goals';
+    singularName: 'study-goal';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    aiGenerated: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    category: Schema.Attribute.Enumeration<['Programming', 'AI', 'Math']>;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    description: Schema.Attribute.Text;
+    estimatedHours: Schema.Attribute.Integer;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::study-goal.study-goal'
+    > &
+      Schema.Attribute.Private;
+    milestones: Schema.Attribute.JSON;
+    priority: Schema.Attribute.Enumeration<['High', 'Medium', 'Low']>;
+    progress: Schema.Attribute.Integer;
+    publishedAt: Schema.Attribute.DateTime;
+    resources: Schema.Attribute.JSON;
+    skillLevel: Schema.Attribute.Enumeration<
+      ['Beginner', 'Intermediate', 'Advanced']
+    >;
+    study_status: Schema.Attribute.Enumeration<
+      ['Active', 'Completed', 'Paused']
+    >;
+    studyPlan: Schema.Attribute.RichText;
+    targetDate: Schema.Attribute.Date;
+    title: Schema.Attribute.String;
+    topic: Schema.Attribute.String;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    users_permissions_user: Schema.Attribute.Relation<
+      'oneToOne',
+      'plugin::users-permissions.user'
+    >;
+  };
+}
+
 export interface PluginContentReleasesRelease
   extends Struct.CollectionTypeSchema {
   collectionName: 'strapi_releases';
@@ -951,6 +1000,7 @@ declare module '@strapi/strapi' {
       'admin::transfer-token': AdminTransferToken;
       'admin::transfer-token-permission': AdminTransferTokenPermission;
       'admin::user': AdminUser;
+      'api::study-goal.study-goal': ApiStudyGoalStudyGoal;
       'plugin::content-releases.release': PluginContentReleasesRelease;
       'plugin::content-releases.release-action': PluginContentReleasesReleaseAction;
       'plugin::i18n.locale': PluginI18NLocale;

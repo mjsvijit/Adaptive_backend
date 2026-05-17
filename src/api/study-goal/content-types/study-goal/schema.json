@@ -1,0 +1,83 @@
+{
+  "kind": "collectionType",
+  "collectionName": "study_goals",
+  "info": {
+    "singularName": "study-goal",
+    "pluralName": "study-goals",
+    "displayName": "study-goal"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text"
+    },
+    "topic": {
+      "type": "string"
+    },
+    "category": {
+      "type": "enumeration",
+      "enum": [
+        "Programming",
+        "AI",
+        "Math"
+      ]
+    },
+    "skillLevel": {
+      "type": "enumeration",
+      "enum": [
+        "Beginner",
+        "Intermediate",
+        "Advanced"
+      ]
+    },
+    "targetDate": {
+      "type": "date"
+    },
+    "estimatedHours": {
+      "type": "integer"
+    },
+    "progress": {
+      "type": "integer"
+    },
+    "study_status": {
+      "type": "enumeration",
+      "enum": [
+        "Active",
+        "Completed",
+        "Paused"
+      ]
+    },
+    "priority": {
+      "type": "enumeration",
+      "enum": [
+        "High",
+        "Medium",
+        "Low"
+      ]
+    },
+    "milestones": {
+      "type": "json"
+    },
+    "studyPlan": {
+      "type": "richtext"
+    },
+    "resources": {
+      "type": "json"
+    },
+    "aiGenerated": {
+      "type": "boolean",
+      "default": false
+    },
+    "users_permissions_user": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "plugin::users-permissions.user"
+    }
+  }
+}
